@@ -1,0 +1,134 @@
+/* 自定义样式 */
+.hover-shadow-lg {
+    transition: all 0.3s ease;
+}
+
+.hover-shadow-lg:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 1rem 3rem rgba(0, 123, 255, 0.15) !important;
+}
+
+#home {
+    background-size: cover;
+    background-position: center;
+    margin-top: -76px;
+    height: calc(100vh + 76px)/* 补偿固定导航栏高度 */
+}
+
+/* 补偿固定导航栏高度 */
+body {
+    padding-top: 76px;
+}
+
+/* 图表容器统一设置 */
+.chart-container {
+    height: 400px;
+    position: relative;
+    width: 100%;
+    padding: 10px;
+    transition: all 0.3s ease;
+}
+
+.chart-container:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+/* 统一echarts容器样式 */
+.echarts {
+    width: 100% !important;
+    height: 100% !important;
+    transition: all 0.3s ease;
+}
+
+.page-transition {
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+/* 保证页脚置底 */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.container.mt-4.min-vh-100 {
+  flex: 1;
+}
+
+/* 表单元素美化 */
+.form-select {
+  border-radius: 0.375rem;
+  border: 1px solid #ced4da;
+}
+
+/* 悬停效果 */
+.chart-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* 表单标签样式 */
+.form-group label {
+  font-weight: 500;
+  color: #495057;
+}
+/* 图表标签防溢出 */
+.echarts .xAxis .axisLabel {
+  max-width: 80px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* 卡片动画效果 */
+.card {
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+/* 统计数字样式 */
+.display-4 {
+    font-size: 2.5rem;
+    font-weight: 300;
+    line-height: 1.2;
+}
+
+/* 图例紧凑布局 */
+.echarts-legend {
+  padding: 8px !important;
+  border-radius: 4px;
+  background: rgba(255,255,255,0.9);
+}
+/* 强制页脚置底 */
+.min-vh-100 {
+  min-height: 100vh;
+}
+
+.mt-auto {
+  margin-top: auto !important;
+}
+/* 卡片样式优化 */
+.card-title {
+    font-size: 1.2rem;  /* 标题字体大小 */
+    margin-bottom: 1rem;
+}
+
+/* 卡片间距调整 */
+.card.shadow {
+    margin-bottom: 1.5rem;
+}
+
+/* 标题样式 */
+.card-body h5 {
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+    color: #2c3e50;
+    font-weight: 600;
+}

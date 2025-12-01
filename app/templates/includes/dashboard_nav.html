@@ -1,0 +1,76 @@
+<!-- 数据大屏顶部导航栏 -->
+<nav class="dashboard-nav">
+    <div class="dashboard-nav-left">
+        <a href="{{ url_for('main.index') }}" class="dashboard-nav-brand">
+            <i class="wi wi-day-sunny"></i> 天气分析系统
+        </a>
+        <div class="dashboard-nav-links">
+            <a href="{{ url_for('main.index') }}"
+               class="dashboard-nav-link {% if request.endpoint == 'main.index' %}active{% endif %}">
+                <i class="bi bi-house-door"></i> 首页
+            </a>
+            <a href="{{ url_for('map.weather_map') }}"
+               class="dashboard-nav-link {% if request.endpoint == 'map.weather_map' %}active{% endif %}">
+                <i class="bi bi-globe"></i> 全国地图
+            </a>
+            <a href="{{ url_for('main.dashboard') }}"
+               class="dashboard-nav-link {% if request.endpoint == 'main.dashboard' %}active{% endif %}">
+                <i class="bi bi-speedometer2"></i> 数据大屏
+            </a>
+            <a href="{{ url_for('main.forecast') }}"
+               class="dashboard-nav-link {% if request.endpoint == 'main.forecast' %}active{% endif %}">
+                <i class="bi bi-cloud-sun"></i> 天气预报
+            </a>
+            <a href="{{ url_for('main.history_analysis') }}"
+               class="dashboard-nav-link {% if request.endpoint == 'main.history_analysis' %}active{% endif %}">
+                <i class="bi bi-graph-up"></i> 历史分析
+            </a>
+            <a href="{{ url_for('main.search') }}"
+               class="dashboard-nav-link {% if request.endpoint == 'main.search' %}active{% endif %}">
+                <i class="bi bi-exclamation-triangle"></i> 极端天气预警
+            </a>
+        </div>
+    </div>
+
+    <!-- 用户信息区域 -->
+    <!--    <div class="dashboard-nav-user">-->
+    <!--        {% if current_user.is_authenticated %}-->
+    <!--            <div class="user-avatar">-->
+    <!--                <i class="bi bi-person"></i>-->
+    <!--            </div>-->
+    <!--            <div class="user-info">-->
+    <!--                <span class="username">{{ current_user.username }}</span>-->
+    <!--                <span class="user-role">{{ current_user.role }}</span>-->
+    <!--            </div>-->
+    <!--            <a href="{{ url_for('auth.logout') }}" class="logout-btn" onclick="return confirm('确定要退出登录吗？')">-->
+    <!--                <i class="bi bi-box-arrow-right"></i> 退出-->
+    <!--            </a>-->
+    <!--        {% else %}-->
+    <!--            <a href="{{ url_for('auth.login') }}" class="dashboard-nav-link">-->
+    <!--                <i class="bi bi-box-arrow-in-right"></i> 登录/注册-->
+    <!--            </a>-->
+    <!--        {% endif %}-->
+    <!--    </div>-->
+    <!-- 用户信息区域（修改后） -->
+    <div class="dashboard-nav-user">
+        {% if current_user.is_authenticated %}
+        <!-- 整个用户信息块作为跳转链接 -->
+        <a href="{{ url_for('main.profile') }}" class="user-info-link">
+            <div class="user-avatar">
+                <i class="bi bi-person"></i>
+            </div>
+            <div class="user-info">
+                <span class="username">{{ current_user.username }}</span>
+                <span class="user-role">{{ current_user.role }}</span>
+            </div>
+        </a>
+        <a href="{{ url_for('auth.logout') }}" class="logout-btn" onclick="return confirm('确定要退出登录吗？')">
+            <i class="bi bi-box-arrow-right"></i> 退出
+        </a>
+        {% else %}
+        <a href="{{ url_for('auth.login') }}" class="dashboard-nav-link">
+            <i class="bi bi-box-arrow-in-right"></i> 登录/注册
+        </a>
+        {% endif %}
+    </div>
+</nav>

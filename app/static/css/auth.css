@@ -1,0 +1,315 @@
+/* 认证页面全局样式 - 数据大屏风格 */
+/* 注意：背景样式已移动到 base.html 中设置 */
+
+/* 动态背景样式 */
+.auth-background-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    transition: transform 0.3s ease-out;
+}
+
+.particles-canvas {
+    z-index: 1;
+}
+
+.waves-canvas {
+    z-index: 2;
+}
+
+.stars-canvas {
+    z-index: 0;
+}
+
+/* 认证卡片效果 */
+.auth-card {
+    position: relative;
+    z-index: 10;
+    transition: transform 0.3s ease-out, box-shadow 0.3s ease-out;
+    overflow: visible;
+}
+
+.auth-card::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, #1890ff, #0050b3, #722ed1, #1890ff);
+    z-index: -1;
+    border-radius: 18px;
+    background-size: 400% 400%;
+    animation: gradientBorder 15s ease infinite;
+    opacity: 0.7;
+    filter: blur(3px);
+}
+
+@keyframes gradientBorder {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* 消息提示样式 */
+.auth-messages {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 400px;
+    z-index: 1050;
+}
+
+.auth-messages .alert {
+    background: rgba(0, 21, 41, 0.8);
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(24, 144, 255, 0.3);
+    color: white;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    animation: fadeInDown 0.3s ease forwards;
+}
+
+.auth-messages .alert-danger {
+    border-left: 4px solid #f5222d;
+}
+
+.auth-messages .alert-success {
+    border-left: 4px solid #52c41a;
+}
+
+.auth-messages .alert-info {
+    border-left: 4px solid #1890ff;
+}
+
+.auth-messages .alert-warning {
+    border-left: 4px solid #faad14;
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 卡片样式 - 更大更明显 */
+.auth-card {
+    background: rgba(0, 21, 41, 0.8);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    overflow: hidden;
+    border: 2px solid rgba(24, 144, 255, 0.4);
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(24, 144, 255, 0.2);
+    width: 100%;
+    max-width: 450px; /* 增加卡片宽度 */
+    transition: all 0.3s ease;
+    animation: fadeIn 0.5s ease-out;
+    margin: 0 auto; /* 确保居中 */
+}
+
+.auth-card:hover {
+    box-shadow: 0 0 40px rgba(24, 144, 255, 0.4);
+    transform: translateY(-5px);
+}
+
+/* 卡片头部 */
+.auth-card .card-header {
+    background: linear-gradient(135deg, #1890ff 0%, #0050b3 100%);
+    border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+    padding: 1.5rem; /* 增加内边距 */
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.auth-card .card-header h4 {
+    font-size: 1.6rem; /* 增大字体大小 */
+    font-weight: 600;
+    margin-bottom: 0.5rem; /* 增加底部边距 */
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* 表单元素样式 - 更大更明显 */
+.auth-card .input-group-text {
+    background-color: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: rgba(255, 255, 255, 0.9);
+    min-width: 50px; /* 增加图标区域宽度 */
+    justify-content: center;
+    padding: 0.75rem 1rem; /* 增加内边距 */
+    font-size: 1.1rem; /* 增大图标大小 */
+}
+
+.auth-card .form-control {
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 0.75rem 1rem; /* 增加内边距 */
+    transition: all 0.3s ease;
+    height: auto; /* 自适应高度 */
+    font-size: 1.1rem; /* 增大输入框字体 */
+}
+
+.auth-card .form-control:focus {
+    background: rgba(0, 0, 0, 0.3);
+    border-color: #1890ff;
+    box-shadow: 0 0 0 3px rgba(24, 144, 255, 0.3);
+    outline: none;
+    transform: translateY(-2px);
+}
+
+.auth-card .form-control::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 1rem; /* 增大占位符字体 */
+}
+
+/* 标签样式 */
+.auth-card .form-label {
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 600;
+    font-size: 1rem; /* 增大标签字体 */
+    margin-bottom: 0.5rem; /* 增加标签底部边距 */
+    letter-spacing: 0.5px;
+}
+
+/* 错误提示 */
+.invalid-feedback {
+    color: #ff4d4f;
+    font-size: 0.9rem; /* 增大错误提示字体 */
+    margin-top: 0.4rem;
+    display: block;
+    font-weight: 500;
+}
+
+/* 按钮样式 */
+.auth-card .btn-primary {
+    background: linear-gradient(135deg, #1890ff 0%, #0050b3 100%);
+    border: none;
+    padding: 0.8rem 1.2rem; /* 增加按钮内边距 */
+    font-weight: 600;
+    font-size: 1.1rem; /* 增大按钮字体 */
+    transition: all 0.3s ease;
+    letter-spacing: 1px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    margin-top: 0.5rem;
+    margin-bottom: 1rem !important;
+}
+
+.auth-card .btn-primary:hover {
+    background: linear-gradient(135deg, #40a9ff 0%, #096dd9 100%);
+    box-shadow: 0 0 20px rgba(24, 144, 255, 0.6);
+    transform: translateY(-3px);
+}
+
+.auth-card .btn-primary:active {
+    transform: translateY(-1px);
+    box-shadow: 0 0 10px rgba(24, 144, 255, 0.4);
+}
+
+/* 卡片体样式 */
+.auth-card .card-body {
+    padding: 1.5rem; /* 增加卡片体内边距 */
+}
+
+/* 链接样式 */
+.auth-card a {
+    color: #1890ff;
+    transition: all 0.3s ease;
+    font-size: 1rem; /* 增大链接字体 */
+    font-weight: 500;
+    display: inline-block;
+    padding: 0.5rem;
+}
+
+.auth-card a:hover {
+    color: #40a9ff;
+    text-decoration: underline;
+    transform: translateY(-2px);
+    text-shadow: 0 0 5px rgba(24, 144, 255, 0.3);
+}
+
+/* 复选框样式 */
+.auth-card .form-check-input {
+    width: 1.2rem; /* 增大复选框大小 */
+    height: 1.2rem;
+    margin-top: 0.2rem;
+    accent-color: #1890ff;
+    cursor: pointer;
+    box-shadow: 0 0 0 1px rgba(24, 144, 255, 0.3);
+}
+
+.auth-card .form-check-label {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 1rem; /* 增大标签字体 */
+    cursor: pointer;
+    padding-left: 0.3rem;
+}
+
+/* 表单组间距 */
+.auth-card .mb-3 {
+    margin-bottom: 1.25rem !important; /* 增加表单组间距 */
+}
+
+.auth-card .mb-4 {
+    margin-bottom: 1.5rem !important; /* 增加表单组间距 */
+}
+
+/* 动画效果 */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 响应式调整 */
+/* 居中容器 */
+#content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 2rem 1rem;
+    position: relative;
+    z-index: 5;
+}
+
+/* 覆盖原有背景样式 */
+body.dashboard-page {
+    background: linear-gradient(135deg, #001529 0%, #003366 100%);
+    background-image: none;
+}
+
+@media (max-width: 576px) {
+    .auth-card {
+        max-width: 100%;
+    }
+
+    .auth-page {
+        padding: 1rem;
+    }
+}
+.dropdown-item:hover {
+    background-color: rgba(24, 144, 255, 0.1);
+    color: #1890ff;
+}

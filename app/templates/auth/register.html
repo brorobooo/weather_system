@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+
+{% block title %}用户注册 - 天气分析系统{% endblock %}
+
+{% block styles %}
+<!-- 引入认证页面特定样式 -->
+<link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+{% endblock %}
+
+{% block content %}
+    <!-- 消息显示 - 优化样式 -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="auth-messages">
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }} alert-dismissible fade show mb-2" style="z-index: 1050;">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <div class="auth-card card shadow">
+        <div class="card-header text-white">
+            <h4 class="mb-0"><i class="bi bi-person-plus me-1"></i>新用户注册</h4>
+            <p class="mt-1 mb-0 small">创建您的天气分析系统账户</p>
+        </div>
+        <div class="card-body">
+            <form method="POST" novalidate>
+                {{ form.hidden_tag() }}
+
+                <!-- 用户名 -->
+                <div class="mb-3">
+                    {{ form.username.label(class="form-label") }}
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-person"></i></span>
+                        {{ form.username(class="form-control" + (' is-invalid' if form.username.errors else ''), placeholder="请输入您的用户名") }}
+                        {% if form.username.errors %}
+                        <div class="invalid-feedback">
+                            {{ form.username.errors[0] }}
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- 邮箱 -->
+                <div class="mb-3">
+                    {{ form.email.label(class="form-label") }}
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                        {{ form.email(class="form-control" + (' is-invalid' if form.email.errors else ''), placeholder="请输入您的邮箱") }}
+                        {% if form.email.errors %}
+                        <div class="invalid-feedback">
+                            {{ form.email.errors[0] }}
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- 密码 -->
+                <div class="mb-3">
+                    {{ form.password.label(class="form-label") }}
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                        {{ form.password(class="form-control" + (' is-invalid' if form.password.errors else ''), placeholder="请设置密码") }}
+                        {% if form.password.errors %}
+                        <div class="invalid-feedback">
+                            {{ form.password.errors[0] }}
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- 确认密码 -->
+                <div class="mb-3">
+                    {{ form.confirm_password.label(class="form-label") }}
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+                        {{ form.confirm_password(class="form-control" + (' is-invalid' if form.confirm_password.errors else ''), placeholder="请再次输入密码") }}
+                        {% if form.confirm_password.errors %}
+                        <div class="invalid-feedback">
+                            {{ form.confirm_password.errors[0] }}
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- 提交按钮 -->
+                <button type="submit" class="btn btn-primary w-100 mb-3">
+                    <i class="bi bi-person-plus me-2"></i>注册
+                </button>
+
+                <!-- 登录链接 -->
+                <div class="text-center">
+                    <a href="{{ url_for('auth.login') }}" class="text-decoration-none">
+                        <i class="bi bi-box-arrow-in-right me-1"></i>已有账户？立即登录
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+{% endblock %}
+
+{% block scripts %}
+<!-- 动态背景脚本 -->
+<script src="{{ url_for('static', filename='js/auth-background.js') }}"></script>
+
+<script>
+    // 添加动画效果
+    document.addEventListener('DOMContentLoaded', function() {
+        // 设置页面背景
+        document.body.classList.add('dashboard-page');
+
+        // 输入框聚焦效果
+        const inputs = document.querySelectorAll('.form-control');
+        inputs.forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.style.transform = 'translateY(-2px)';
+                this.parentElement.style.boxShadow = '0 4px 10px rgba(24, 144, 255, 0.2)';
+            });
+
+            input.addEventListener('blur', function() {
+                this.parentElement.style.transform = 'none';
+                this.parentElement.style.boxShadow = 'none';
+            });
+        });
+
+        // 添加卡片悬停效果
+        const authCard = document.querySelector('.auth-card');
+        if (authCard) {
+            authCard.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px)';
+                this.style.boxShadow = '0 15px 30px rgba(0, 0, 0, 0.3), 0 10px 20px rgba(24, 144, 255, 0.2)';
+            });
+
+            authCard.addEventListener('mouseleave', function() {
+                this.style.transform = 'none';
+                this.style.boxShadow = '0 0 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(24, 144, 255, 0.2)';
+            });
+        }
+    });
+</script>
+{% endblock %}

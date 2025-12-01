@@ -1,0 +1,149 @@
+<!-- app/templates/history_analysis.html -->
+{% extends "base.html" %}
+
+{% block content %}
+{% include 'includes/dashboard_nav.html' %}
+
+<!-- 数据大屏容器 -->
+<div class="dashboard-container">
+    <!-- 查询面板 -->
+    <div class="dashboard-panel mb-4">
+        <div class="panel-header">
+            <h3><i class="bi bi-thermometer-high"></i> 历史天气分析</h3>
+        </div>
+        <div class="panel-body">
+            <!-- 查询表单 -->
+            <form method="POST" class="mb-3">
+                {{ form.hidden_tag() }}
+                <div class="row g-3 align-items-center">
+                    <div class="col-md-4">{{ form.city(class="form-control dashboard-input", placeholder="输入城市")
+                        }}
+                    </div>
+                    <div class="col-md-2">{{ form.time_grain(class="dashboard-select") }}</div>
+                    <div class="col-md-2">{{ form.year(class="dashboard-select") }}</div>
+                    <div class="col-md-2 month-select-container">
+                        {{ form.month(class="dashboard-select") }}
+                    </div>
+                    <div class="col-md-2">
+                        <button type="submit" class="btn btn-primary w-100"><i class="bi bi-search"></i> 查询</button>
+                    </div>
+                </div>
+            </form>
+
+            {% if charts %}
+            <!-- 图表区域（二乘二布局） -->
+            <div class="row row-cols-1 row-cols-md-2 g-4">
+                <!-- 最高温度 -->
+                <div class="col">
+                    <div class="dashboard-panel">
+                        <div class="panel-header">
+                            <h3><i class="bi bi-thermometer-high"></i> 历史最高温度TOP10</h3>
+                        </div>
+                        <div class="panel-body">
+                            <div class="chart-container">{{ charts.temp_high|safe }}</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- 最低温度 -->
+                <div class="col">
+                    <div class="dashboard-panel">
+                        <div class="panel-header">
+                            <h3><i class="bi bi-thermometer-low"></i> 历史最低温度TOP10</h3>
+                        </div>
+                        <div class="panel-body">
+                            <div class="chart-container">{{ charts.temp_low|safe }}</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- 天气类型 -->
+                <div class="col">
+                    <div class="dashboard-panel">
+                        <div class="panel-header">
+                            <h3><i class="bi bi-cloud"></i> 天气类型分布TOP10</h3>
+                        </div>
+                        <div class="panel-body">
+                            <div class="chart-container">{{ charts.weather_pie|safe }}</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- 风力分布 -->
+                <div class="col">
+                    <div class="dashboard-panel">
+                        <div class="panel-header">
+                            <h3><i class="bi bi-wind"></i> 风力分布TOP10</h3>
+                        </div>
+                        <div class="panel-body">
+                            <div class="chart-container">{{ charts.wind_ring|safe }}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <!-- 无数据提示 -->
+            <div class="no-data-message">
+                <i class="bi bi-info-circle"></i>
+                <p>请输入城市名称并选择时间范围进行查询</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<!-- 确保加载 Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<script>
+    // 在页面加载完成后添加交互效果
+    document.addEventListener('DOMContentLoaded', function () {
+        // 确保图表在数据大屏模式下正确显示
+        document.querySelectorAll('.chart-container').forEach(function (container) {
+            // 设置图表容器的高度
+            container.style.height = '300px';
+
+            // 如果图表容器内有iframe，设置其样式
+            const iframes = container.querySelectorAll('iframe');
+            if (iframes.length > 0) {
+                iframes.forEach(function (iframe) {
+                    iframe.style.backgroundColor = 'transparent';
+                    iframe.style.height = '100%';
+                    iframe.style.width = '100%';
+                });
+            }
+        });
+
+        // 添加面板悬停效果
+        document.querySelectorAll('.dashboard-panel').forEach(function (panel) {
+            panel.addEventListener('mouseenter', function () {
+                this.style.transform = 'translateY(-3px)';
+                this.style.boxShadow = '0 0 25px var(--glow-color)';
+            });
+
+            panel.addEventListener('mouseleave', function () {
+                this.style.transform = 'translateY(0)';
+                this.style.boxShadow = '0 0 20px var(--shadow-color)';
+            });
+        });
+        // 获取统计粒度选择框和月份选择框容器
+        const timeGrainSelect = document.querySelector('select[name="time_grain"]');
+        const monthContainer = document.querySelector('.month-select-container');
+
+        // 定义显示/隐藏月份框的函数
+        function toggleMonthSelect() {
+            if (timeGrainSelect.value === 'year') {
+// 按年统计时隐藏月份框
+                monthContainer.style.display = 'none';
+            } else {
+// 按月统计时显示月份框
+                monthContainer.style.display = 'block';
+            }
+        }
+
+        // 初始加载时执行一次（根据默认值显示/隐藏）
+        toggleMonthSelect();
+        // 监听统计粒度变化，动态切换
+        timeGrainSelect.addEventListener('change', toggleMonthSelect);
+    });
+</script>
+{% endblock %}

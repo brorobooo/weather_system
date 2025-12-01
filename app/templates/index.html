@@ -1,0 +1,147 @@
+<!-- app/templates/index.html -->
+{% extends "base.html" %}
+
+{% block content %}
+{% include 'includes/dashboard_nav.html' %}
+
+<!-- 数据大屏容器 -->
+<div class="dashboard-container">
+    <!-- 天气统计卡片（二乘二布局） -->
+    <div class="row row-cols-1 row-cols-md-2 g-4 mb-4">
+        <!-- 天气类型统计卡片 -->
+        <div class="col">
+            <div class="dashboard-panel">
+                <div class="panel-header">
+                    <h3><i class="wi wi-day-sunny"></i> 晴天</h3>
+                </div>
+                <div class="panel-body d-flex align-items-center justify-content-center">
+                    <h2 class="display-1 m-0">{{ weather_stats.晴 }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="dashboard-panel">
+                <div class="panel-header">
+                    <h3><i class="wi wi-rain"></i> 雨天</h3>
+                </div>
+                <div class="panel-body d-flex align-items-center justify-content-center">
+                    <h2 class="display-1 m-0">{{ weather_stats.雨 }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="dashboard-panel">
+                <div class="panel-header">
+                    <h3><i class="wi wi-cloudy"></i> 多云</h3>
+                </div>
+                <div class="panel-body d-flex align-items-center justify-content-center">
+                    <h2 class="display-1 m-0">{{ weather_stats.多云 }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="dashboard-panel">
+                <div class="panel-header">
+                    <h3><i class="wi wi-snow"></i> 雪天</h3>
+                </div>
+                <div class="panel-body d-flex align-items-center justify-content-center">
+                    <h2 class="display-1 m-0">{{ weather_stats.雪 }}</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 图表区域（二乘二布局） -->
+    <div class="row row-cols-1 row-cols-md-2 g-4 mb-4">
+        <div class="col">
+            <div class="dashboard-panel">
+                <div class="panel-header">
+                    <h3><i class="bi bi-thermometer-high"></i> 全国最高温度TOP10</h3>
+                </div>
+                <div class="panel-body">
+                    <div class="chart-container">{{ charts.temp_top10|safe }}</div>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="dashboard-panel">
+                <div class="panel-header">
+                    <h3><i class="bi bi-thermometer-low"></i> 全国最低温度TOP10</h3>
+                </div>
+                <div class="panel-body">
+                    <div class="chart-container">{{ charts.temp_low|safe }}</div>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="dashboard-panel">
+                <div class="panel-header">
+                    <h3><i class="bi bi-wind"></i> 全国风速TOP10</h3>
+                </div>
+                <div class="panel-body">
+                    <div class="chart-container">{{ charts.wind_pie|safe }}</div>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="dashboard-panel">
+                <div class="panel-header">
+                    <h3><i class="bi bi-moisture"></i> 全国湿度TOP10</h3>
+                </div>
+                <div class="panel-body">
+                    <div class="chart-container">{{ charts.humidity_ring|safe }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 平均温度面板 -->
+    <div class="dashboard-panel">
+        <div class="panel-header">
+            <h3><i class="bi bi-thermometer-half"></i> 平均温度</h3>
+        </div>
+        <div class="panel-body d-flex align-items-center">
+            <div class="d-flex align-items-center">
+                <h2 class="display-4 m-0 me-3">{{ today_avg_temp }}°C</h2>
+                {% set temp_change = today_avg_temp - yesterday_temp %}
+                <div>
+                    <span class="text-secondary">较昨日</span>
+                    {% if temp_change > 0 %}
+                        <span class="text-danger">↑ {{ temp_change|abs|round(1) }}°C</span>
+                    {% elif temp_change < 0 %}
+                        <span class="text-success">↓ {{ temp_change|abs|round(1) }}°C</span>
+                    {% else %}
+                        <span class="text-muted">持平</span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<!-- 确保加载 Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<script>
+    // 确保图表在数据大屏模式下正确显示
+    document.addEventListener('DOMContentLoaded', function() {
+        // 给所有图表容器添加样式
+        document.querySelectorAll('.chart-container').forEach(function(container) {
+            // 设置图表容器的高度
+            container.style.height = '300px';
+
+            // 如果图表容器内有iframe，设置其样式
+            const iframes = container.querySelectorAll('iframe');
+            if (iframes.length > 0) {
+                iframes.forEach(function(iframe) {
+                    iframe.style.backgroundColor = 'transparent';
+                    iframe.style.height = '100%';
+                    iframe.style.width = '100%';
+                });
+            }
+        });
+    });
+</script>
+{% endblock %}

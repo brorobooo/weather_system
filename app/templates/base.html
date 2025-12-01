@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+    <title>{% block title %}天气分析系统{% endblock %}</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- 图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/weather-icons@2.0.9/css/weather-icons.min.css">
+    <link rel="icon" href="{{ url_for('static', filename='images/favicon.ico') }}">
+
+    <!-- 自定义样式 -->
+    <link href="{{ url_for('static', filename='css/main.css') }}" rel="stylesheet">
+    <!-- 通用数据大屏样式 -->
+    <link href="{{ url_for('static', filename='css/common-dashboard.css') }}" rel="stylesheet">
+    <!-- 登录注册页面样式 -->
+    {% if request.endpoint in ['auth.login', 'auth.register'] %}
+    <link href="{{ url_for('static', filename='css/auth.css') }}" rel="stylesheet">
+    {% endif %}
+
+    <!-- 内联样式确保在页面加载前就隐藏导航栏 -->
+    <style>
+        {% if request.endpoint in ['main.index', 'map.weather_map', 'main.dashboard', 'main.forecast', 'main.history_analysis', 'main.search', 'auth.login', 'auth.register', 'main.welcome', 'main.profile'] %}
+        body {
+            background: #001529;
+            background-image: url('https://img.alicdn.com/imgextra/i4/O1CN01cZLXNO1nVCwQKQXQo_!!6000000005093-2-tps-3840-2160.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #ffffff;
+        }
+        .navbar, footer {
+            display: none !important;
+            visibility: hidden !important;
+            opacity: 0 !important;
+            height: 0 !important;
+        }
+        {% endif %}
+
+        /* 登录注册页面背景样式 */
+        {% if request.endpoint in ['auth.login', 'auth.register'] %}
+        body {
+            background: #001529;
+            background-image: url('https://img.alicdn.com/imgextra/i4/O1CN01cZLXNO1nVCwQKQXQo_!!6000000005093-2-tps-3840-2160.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #ffffff;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        {% endif %}
+    </style>
+    {% if request.endpoint == 'main.dashboard' %}
+    <!-- 数据大屏专用样式 -->
+    <link href="{{ url_for('static', filename='css/dashboard.css') }}" rel="stylesheet">
+    {% endif %}
+</head>
+<body class="{% if request.endpoint == 'main.index' %}index-page{% endif %}">
+<!-- 导航栏 -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm fixed-top">
+    <div class="container">
+        <a class="navbar-brand" href="{{ url_for('main.welcome') }}">
+            <i class="wi wi-day-sunny text-primary me-2"></i>
+            <span class="fw-bold text-primary">天气分析系统</span>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- 合并后的导航栏容器 -->
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto">
+                <!-- 修改后的“首页”链接 -->
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('main.index') }}">首页</a>
+                </li>
+                <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('map.weather_map') }}">
+        <i class="wi wi-map"></i> 全国地图
+    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('main.dashboard') }}">数据大屏</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('main.forecast') }}">天气预报</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('main.history_analysis') }}">历史天气分析</a>
+                </li>
+                     <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('main.search') }}">极端天气预警</a>
+                    </li>
+            </ul>
+
+            <ul class="navbar-nav ms-auto">
+                {% if current_user.is_authenticated %}
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                        <i class="fas fa-user-circle me-2"></i>{{ current_user.username }}
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="{{ url_for('main.profile') }}">个人中心</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item text-danger logout-link" href="{{ url_for('auth.logout') }}">退出登录</a></li>
+                    </ul>
+                </li>
+                {% else %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('auth.login') }}">登录/注册</a>
+                </li>
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- 主要内容区域 -->
+<main class="pt-5 page-transition">
+    {% block content %}{% endblock %}
+</main>
+
+<!-- 页脚 -->
+<footer class="bg-dark text-white py-4 mt-auto">
+    <div class="container text-center">
+        <p class="mb-0">© 2025 天气分析系统 · 专业气象数据平台</p>
+    </div>
+</footer>
+
+<!-- 脚本 -->
+<script src="https://cdn.bootcdn.net/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script src="https://cdn.bootcdn.net/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    document.querySelectorAll('.logout-link').forEach(link => {
+        link.addEventListener('click', (e) => {
+            if (!confirm('确定要退出登录吗？')) {
+                e.preventDefault();
+            }
+        });
+    });
+
+    // 为特定页面添加 dashboard-page 类 - 立即执行
+    (function() {
+        const dashboardPages = ['main.index', 'map.weather_map', 'main.dashboard', 'main.forecast', 'main.history_analysis', 'main.search', 'auth.login', 'auth.register', 'main.welcome'];
+        const currentEndpoint = '{{ request.endpoint }}';
+
+        if (dashboardPages.includes(currentEndpoint)) {
+            // 立即添加类
+            document.body.classList.add('dashboard-page');
+            console.log('已添加 dashboard-page 类到页面:', currentEndpoint);
+
+            // 确保在 DOM 加载后也执行
+            document.addEventListener('DOMContentLoaded', function() {
+                document.body.classList.add('dashboard-page');
+
+                // 强制隐藏原始导航栏
+                const navbar = document.querySelector('.navbar');
+                if (navbar) {
+                    navbar.style.display = 'none';
+                    navbar.style.visibility = 'hidden';
+                }
+
+                // 强制隐藏原始页脚
+                const footer = document.querySelector('footer');
+                if (footer) {
+                    footer.style.display = 'none';
+                    footer.style.visibility = 'hidden';
+                }
+            });
+        }
+    })();
+</script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

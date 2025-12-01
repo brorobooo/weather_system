@@ -1,0 +1,197 @@
+{% extends "base.html" %}
+{% block title %}个人中心{% endblock %}
+
+{# 新增：强制应用深色主题样式 #}
+{% block extra_css %}
+<style>
+  /* 确保背景强制为深色 */
+  body {
+    background: var(--dark-bg) !important;
+    background-image: url('https://img.alicdn.com/imgextra/i4/O1CN01cZLXNO1nVCwQKQXQo_!!6000000005093-2-tps-3840-2160.png') !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-attachment: fixed !important;
+    color: white !important; /* 强制字体为白色 */
+  }
+  /* 确保所有文本元素默认白色 */
+  h3, h4, p, dt, dd, label, .form-control, .text-secondary, th, td {
+    color: white !important;
+  }
+  /* 修复链接颜色 */
+  a {
+    color: #1890ff !important;
+  }
+  /* 表格样式适配深色主题 */
+  .table {
+    --bs-table-bg: rgba(13, 25, 36, 0.6) !important;
+    --bs-table-border-color: rgba(24, 144, 255, 0.3) !important;
+  }
+  .table-hover>tbody>tr:hover {
+    --bs-table-accent-bg: rgba(24, 144, 255, 0.2) !important;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+{# 直接在容器上添加深色主题标识，避免JS加载延迟 #}
+<div class="dashboard-container">
+  {# 复用数据大屏的深色导航栏 #}
+  {% include 'includes/dashboard_nav.html' %}
+
+  <div class="container my-5 px-4">
+    {# 主面板使用深色样式 #}
+    <div class="dashboard-panel">
+      <div class="panel-header">
+        <h3><i class="fas fa-user-cog me-2"></i>个人中心</h3>
+      </div>
+      <div class="panel-body">
+        {# 账户信息与修改密码模块 #}
+        <div class="row mb-4 g-4">
+          <div class="col-md-6">
+            <div class="dashboard-panel">
+              <div class="panel-header">
+                <h4><i class="bi bi-person-badge me-2"></i>账户信息</h4>
+              </div>
+              <div class="panel-body">
+                <dl class="row mb-0">
+                  <dt class="col-sm-4">用户名</dt>
+                  <dd class="col-sm-8">{{ current_user.username }}</dd>
+                  <dt class="col-sm-4">注册邮箱</dt>
+                  <dd class="col-sm-8">{{ current_user.email }}</dd>
+                  <dt class="col-sm-4">最后修改</dt>
+                  <dd class="col-sm-8">
+                    {% if current_user.last_email_update %}
+                      {{ current_user.last_email_update.strftime('%Y-%m-%d %H:%M') }}
+                    {% else %}
+                      未修改过
+                    {% endif %}
+                  </dd>
+                  <dt class="col-sm-4">账户创建</dt>
+                  <dd class="col-sm-8">
+                    {{ current_user.created_at.strftime('%Y-%m-%d %H:%M') if current_user.created_at else '未知' }}
+                  </dd>
+                </dl>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="dashboard-panel">
+              <div class="panel-header">
+                <h4><i class="bi bi-key me-2"></i>修改密码</h4>
+              </div>
+              <div class="panel-body">
+                <form method="POST" action="{{ url_for('main.profile') }}">
+                  {{ password_form.hidden_tag() }}
+                  <div class="mb-3">
+                    {{ password_form.old_password.label(class="form-label") }}
+                    {{ password_form.old_password(class="form-control dashboard-input") }}
+                    {% for error in password_form.old_password.errors %}
+                      <span class="text-danger">{{ error }}</span>
+                    {% endfor %}
+                  </div>
+                  <div class="mb-3">
+                    {{ password_form.new_password.label(class="form-label") }}
+                    {{ password_form.new_password(class="form-control dashboard-input") }}
+                    {% for error in password_form.new_password.errors %}
+                      <span class="text-danger">{{ error }}</span>
+                    {% endfor %}
+                  </div>
+                  <div class="mb-3">
+                    {{ password_form.confirm_password.label(class="form-label") }}
+                    {{ password_form.confirm_password(class="form-control dashboard-input") }}
+                    {% for error in password_form.confirm_password.errors %}
+                      <span class="text-danger">{{ error }}</span>
+                    {% endfor %}
+                  </div>
+                  {{ password_form.submit(class="btn btn-primary") }}
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {# 修改邮箱与搜索历史模块 #}
+        <div class="row mb-4 g-4">
+          <div class="col-md-6">
+            <div class="dashboard-panel">
+              <div class="panel-header">
+                <h4><i class="bi bi-envelope me-2"></i>修改邮箱</h4>
+              </div>
+              <div class="panel-body">
+                <form method="POST" action="{{ url_for('main.profile') }}">
+                  {{ email_form.hidden_tag() }}
+                  <div class="mb-3">
+                    {{ email_form.new_email.label(class="form-label") }}
+                    {{ email_form.new_email(class="form-control dashboard-input") }}
+                    {% for error in email_form.new_email.errors %}
+                      <span class="text-danger">{{ error }}</span>
+                    {% endfor %}
+                  </div>
+                  <div class="mb-3">
+                    {{ email_form.password.label(class="form-label") }}
+                    {{ email_form.password(class="form-control dashboard-input") }}
+                    {% for error in email_form.password.errors %}
+                      <span class="text-danger">{{ error }}</span>
+                    {% endfor %}
+                  </div>
+                  {{ email_form.submit(class="btn btn-primary") }}
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="dashboard-panel">
+              <div class="panel-header">
+                <h4><i class="bi bi-history me-2"></i>搜索历史</h4>
+              </div>
+              <div class="panel-body">
+                {# 调试信息：查看是否有数据及字段名 #}
+                {# 上线时可删除以下调试行 #}
+                <div style="display: none;">
+                  调试：搜索历史数据存在? {{ search_history is defined and search_history|length > 0 }}<br>
+                  调试：数据结构示例: {{ search_history[0]|pprint if search_history and search_history|length > 0 else '无数据' }}
+                </div>
+
+                {% if search_history and search_history|length > 0 %}
+                  <div class="table-responsive">
+                    <table class="table table-dark table-hover">
+                      <thead>
+                        <tr>
+                          <th>搜索内容</th>
+                          <th>搜索时间</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {% for item in search_history %}
+                          <tr>
+                            {# 兼容不同字段名：city_name 或 search_content 或 content #}
+                            <td>{{ item.city_name or item.search_content or item.content or '未知内容' }}</td>
+                            <td>{{ item.search_time.strftime('%Y-%m-%d %H:%M') if item.search_time else item.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                          </tr>
+                        {% endfor %}
+                      </tbody>
+                    </table>
+                  </div>
+                {% else %}
+                  <p class="text-center text-secondary mb-0">暂无搜索历史</p>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+{# 双重确保添加深色主题类 #}
+<script>
+  document.body.classList.add('dashboard-page');
+  // 强制移除可能冲突的浅色主题类
+  document.body.classList.remove('light-theme');
+</script>
+{% endblock %}
